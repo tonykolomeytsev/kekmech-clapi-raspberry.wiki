@@ -60,6 +60,10 @@ Clapi *api = new Clapi();
 void listener(int code, int argsCount, float args[]) {
     if (code == 1) digitalWrite(13, HIGH); // включаем светодиод
     if (code == 2) digitalWrite(13, LOW); // выключаем светодиод
+    if (code == 3) { // регулируем скорость
+        int speed = static_cast<int>(args[0]); // нам прислали 1 аргумент
+        analogWrite(11, speed);
+    }
 }
 
 void setup() {
@@ -67,6 +71,7 @@ void setup() {
     api->setMessageListener(listener); // укажем listener для обработки входящих команд
     api->query("device_id", "device")->send(); // имя этого устройства - "device"
     pinMode(13, OUTPUT);
+    pinMode(11, OUTPUT);
 }
 
 void loop() {
@@ -74,4 +79,4 @@ void loop() {
 }
 ```
 
-В listener в зависимости от номера команды `int code` мы выполняем разные действия.
+В listener в зависимости от номера команды `int code` мы выполняем разные действия. На команды 1 и 2 вкл. и выкл. светодиод. На команду 3 меняем напряжение на 11 ШИМ порту.
