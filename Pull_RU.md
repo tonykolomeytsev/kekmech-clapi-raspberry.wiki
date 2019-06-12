@@ -17,3 +17,33 @@ while is_pressed: # дожидаемся пока кнопку не отпуст
                            .get("is_pressed", False)
 ```
 
+## Отправляем простое сообщение с Arduino
+
+Ардуние нет разницы, каким образом ожидают от нее сообщения, поэтому в любом случае для отправки используются функции query() и send().
+
+```
+#include <Clapi.h>
+Clapi *api = new Clapi();
+
+// это тот самый listener
+void listener(int code, int argsCount, float args[]) {
+    // пусто :(
+}
+
+void setup() {
+    api->init();
+    api->setMessageListener(listener); // укажем listener для обработки входящих команд
+    api->query("device_id", "device")->send(); // имя этого устройства - "device"
+    pinMode(10, INPUT);
+}
+
+void loop() {
+    api->processInput(); // вызываем как можно чаще, чтоб вовремя реагировать на команды
+    delay(1000); // раз в секунду
+    api ->query("is_pressed", (digitalRead(10) == 1))
+        ->send(); // отправляем состояние кнопки
+}
+```
+
+
+Если мы отвечаем на request, request_async, или long_poll_async, то должны использовать вместо `send()` метод `send(CODE)`, где CODE - номер команды на которую мы отправляем ответ. Подробнее на страничке request и long-poll
