@@ -46,4 +46,4 @@ void loop() {
 ```
 
 
-Если мы отвечаем на request, request_async, или long_poll_async, то должны использовать вместо `send()` метод `send(CODE)`, где CODE - номер команды на которую мы отправляем ответ. Подробнее на страничке [request](https://github.com/tonykolomeytsev/kekmech-clapi-raspberry/wiki/Request_RU) и [long-poll](https://github.com/tonykolomeytsev/kekmech-clapi-raspberry/wiki/LongPoll_RU).
+Если мы отвечаем на request_async, или long_poll_async, то должны использовать вместо `send()` метод `send(CODE)`, где CODE - номер команды на которую мы отправляем ответ. Подробнее на страничке [request](https://github.com/tonykolomeytsev/kekmech-clapi-raspberry/wiki/Request_RU) и [long-poll](https://github.com/tonykolomeytsev/kekmech-clapi-raspberry/wiki/LongPoll_RU).
