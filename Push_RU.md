@@ -1,4 +1,5 @@
 ## Функция push на стороне Raspberry
+### clapi.device.push(CODE:int[, ARG1:float, ARG2:float, ...])
 
 Функция push отправляет на устройство команду. И всё.
 
@@ -27,6 +28,7 @@ api.device.push(3, 127) # снизить обороты двигателя на 
 Количество аргументов команды push может быть произвольным.
 
 ## Функция push_async на стороне Raspberry
+### clapi.device.push_async(CODE:int[, ARG1:float, ARG2:float, ...])
 
 Асинхронная версия функции push работает почти так же, но запускается другим способом.
 
